@@ -10,6 +10,9 @@ const btn4 = document.getElementById('rand1');
 const btn5 = document.getElementById('textclosebut');
 const rand1uitgconst = document.getElementById('rand1uitgid');
 const btn5box = document.getElementById('textclosebutbox');
+const btn247 = document.getElementById('btn247');
+const btn2472 = document.getElementById('btn2472');
+//const panel247id = document.getElementById('p247id');//
 
 
 
@@ -19,13 +22,14 @@ let countrand1UI=0;
 let leftmostpx1  = 0;
 let rightmostpx1 = 0;
 let rightmarginpx1 = 0;
+let btn247toggle = 0;
 document.addEventListener('mousemove', (event) => {
     if (countrand1UI==1){
         let cursorX = event.clientX;
         //let leftmostpx1=btn5box.getBoundingClientRect().left;
         //let rightmostpx1=btn5box.getBoundingClientRect().right;
         document.querySelectorAll('.movewithmouseclass').forEach(el=>{
-            el.style.transform =`translateX(${Math.min(rightmostpx1-rightmarginpx1-3,Math.max(leftmostpx1, cursorX))-leftmostpx1}px)`;
+            el.style.transform =`translateX(${Math.min(rightmostpx1-rightmarginpx1-3,Math.max(leftmostpx1, cursorX-el.width/2))-leftmostpx1}px)`;
         });}
 });
 btn1.addEventListener('click', () => {
@@ -80,7 +84,7 @@ btn3.addEventListener('click', () => {
     );
 });
 btn4.addEventListener('click', () => {
-    rand1uitgconst.classList.toggle('rand1uitg');
+    rand1uitgconst.classList.toggle('hidden');
     countrand1UI=(countrand1UI+1)%2;
     //let leftmostpx1=btn5.parentElement.getBoundingClientRect().left;
     //let rightmostpx1=btn5.parentElement.getBoundingClientRect().right;
@@ -107,9 +111,18 @@ btn4.addEventListener('click', () => {
     }
 });*/
 btn5.addEventListener('click', () => {
-    rand1uitgconst.classList.toggle('rand1uitg');
+    rand1uitgconst.classList.toggle('hidden');
     countrand1UI=(countrand1UI+1)%2;
 });
+btn247.addEventListener('click' ,()=>{
+    panel247.classList.toggle('hidden');
+    btn247toggle=(btn247toggle+1)%2;
+    });
+btn2472.addEventListener('click', ()=>{
+    panel247.classList.toggle('hidden');
+    btn247toggle=(btn247toggle+1)%2;
+})
+
 invbox1.addEventListener('mouseenter', () => {
     hmm.classList.add('move');
 });

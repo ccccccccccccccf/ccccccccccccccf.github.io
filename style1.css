@@ -83,6 +83,17 @@ nav.greybox{
     background-color: #0000a0;
     align-items: center;
 }
+.fillhyperblue.variant1{
+    background: linear-gradient(
+        to right,
+        #0000a0 0% 25%,
+        #0000d0 25% 50%,
+        #014c1f 50% 75%,
+        #000067 75% 100%
+    );
+}
+
+}
 .fillhyperblue.oldui2{
     padding: 3px 5px 4px 5px;
 }
@@ -326,8 +337,19 @@ nav.greybox{
     display:flex;
     flex-direction: column;
 }
-.rand1ui.rand1uitg{
-    display: none;
+.ui247{
+    font-family:W95;
+    cursor:ew-resize;
+    position: absolute;
+    top: 14%;
+    left: 70%;
+    z-index: 999;
+    min-width:max-content;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.hidden{
+    display:none;
 }
 .movewithmouseclass{
     width:auto;
