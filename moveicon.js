@@ -4,6 +4,7 @@ const btn1 = document.getElementById('Help1');
 const btn2 = document.getElementById('Close1');
 const tg1 = document.getElementById('toggle1');
 const cimg1 = document.getElementById('cimg1');
+const cimg2 = document.getElementById('cimg2');
 const dupe1 = document.getElementById('dupe1');
 const btn3 = document.getElementById('displacement1');
 const btn4 = document.getElementById('rand1');
@@ -23,6 +24,9 @@ let leftmostpx1  = 0;
 let rightmostpx1 = 0;
 let rightmarginpx1 = 0;
 let btn247toggle = 0;
+let boxthatboundbtn2472leftcoord=0;
+let boxthatboundbtn2472rightcoord=0;
+let btn2472width = 0;
 document.addEventListener('mousemove', (event) => {
     if (countrand1UI==1){
         let cursorX = event.clientX;
@@ -30,7 +34,16 @@ document.addEventListener('mousemove', (event) => {
         //let rightmostpx1=btn5box.getBoundingClientRect().right;
         document.querySelectorAll('.movewithmouseclass').forEach(el=>{
             el.style.transform =`translateX(${Math.min(rightmostpx1-rightmarginpx1-3,Math.max(leftmostpx1, cursorX-el.width/2))-leftmostpx1}px)`;
-        });}
+        });
+        document.querySelectorAll('.movewithmouseclass2').forEach(el=>{
+            multiplicationratio=(boxthatboundbtn2472rightcoord-boxthatboundbtn2472leftcoord-btn2472width-3)/(rightmostpx1-leftmostpx1-btn2472width-3);
+            dx=Math.min(rightmostpx1-rightmarginpx1-3,Math.max(leftmostpx1, cursorX-el.width/2))-leftmostpx1;
+            //console.log(dx);
+            //boxthatboundbtn2472rightcoord-boxthatboundbtn2472leftcoord-(rightmostpx1-leftmostpx1)+
+            el.style.transform =`translateX(${multiplicationratio*dx}px)`;
+        });
+    }
+        
 });
 btn1.addEventListener('click', () => {
     tg1.classList.toggle('hidetest');
@@ -95,7 +108,7 @@ btn4.addEventListener('click', () => {
             const rightmargin = btn5.getBoundingClientRect();
             leftmostpx1=boxx.left;
             rightmostpx1=boxx.right;
-            rightmarginpx1 = rightmargin.width;
+            rightmarginpx1=rightmargin.width;
             console.log(rightmarginpx1);
             /*leftmostpx2=boxxx.left;
             rightmostpx2=boxxx.right;*/
@@ -117,10 +130,21 @@ btn5.addEventListener('click', () => {
 btn247.addEventListener('click' ,()=>{
     panel247.classList.toggle('hidden');
     btn247toggle=(btn247toggle+1)%2;
-    });
+    while (1==1){
+        console.log("time");
+        if (btn2472 || btn2472.parentElement){
+            const boxthatboundbtn2472=btn2472.parentElement.getBoundingClientRect();
+            const btn2472margin=btn2472.getBoundingClientRect();
+            boxthatboundbtn2472leftcoord=boxthatboundbtn2472.left;
+            boxthatboundbtn2472rightcoord=boxthatboundbtn2472.right;
+            btn2472width=btn2472margin.width;
+        break;}
+        }
+});
 btn2472.addEventListener('click', ()=>{
     panel247.classList.toggle('hidden');
     btn247toggle=(btn247toggle+1)%2;
+    
 })
 
 invbox1.addEventListener('mouseenter', () => {
@@ -133,6 +157,7 @@ invbox1.addEventListener('mouseleave', () => {
 
 
 let list001= ["image/icon/W95i3.png","image/icon/W95i4.png"];
+let list002= ["image/icon/W98Submit1.jpg","image/icon/W98Submit2.jpg","image/icon/W98Submit1.jpg","image/icon/W98Submit2.jpg","image/icon/W98Submit3.jpg"]
 function mgif(listx, id){
   let i = 0;
   return () => {
@@ -141,7 +166,9 @@ function mgif(listx, id){
   };
 }
 const gimg1 = mgif(list001, cimg1);
+const gimg2 = mgif(list002, cimg2)
 setInterval(gimg1, 1000);
+setInterval(gimg2, 1000);
 //setInterval(()=>movewithcursor(btn5,leftmostpx1,rightmostpx1),1000);
 setInterval(()=>{
     if (count1==0) {
@@ -155,4 +182,4 @@ setInterval(()=>{
         dupe1.appendChild(W951);
     }
 }, 50);
-console.log('SCRIPT LOADED');
+console.log('Yes');

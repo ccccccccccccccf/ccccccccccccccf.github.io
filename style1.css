@@ -93,9 +93,16 @@ nav.greybox{
     );
 }
 
-}
 .fillhyperblue.oldui2{
     padding: 3px 5px 4px 5px;
+}
+.fillhyperblue.variant2{
+    border: solid #b8b8b8;
+    border-width:3px 2px 2px 3px;
+    padding:2px 3px 3px 2px;
+    box-shadow: inset 2px 2px 0px #333333, inset -3px -3px 0px #e9e9e9;
+    border-radius: 0px;
+    padding: 0px 0px 0px 0px;
 }
 .head img{
     flex:0 0 auto;
@@ -114,8 +121,8 @@ nav.greybox{
 .oldui2{
     border: solid #b8b8b8;
     border-width:3px 2px 2px 3px;
-    padding:2px 3px 3px 2px;
-    box-shadow: inset 2px 2px 0px #333333, inset -3px -3px 0px #e9e9e9;
+    padding:2px 2px 2px 2px;
+    box-shadow: inset 2px 2px 0px #333333, inset -2px -2px 0px #e9e9e9;
     border-radius: 0px;
 }
 .mainbd{
@@ -132,8 +139,8 @@ nav.greybox{
     transform: translateX(0);  
     transition: 10s ease-in;
     z-index: 2;
-    padding:0px 0 0 0;
-    height:90px;
+    padding:0 0 0 0;
+    height:91px;
     cursor:help;
 
 }
@@ -342,7 +349,7 @@ nav.greybox{
     cursor:ew-resize;
     position: absolute;
     top: 14%;
-    left: 70%;
+    left: 66%;
     z-index: 999;
     min-width:max-content;
     box-shadow: 0 2px 8px rgba(0,0,0,0.2);
@@ -356,6 +363,14 @@ nav.greybox{
     height:100%;
     position:relative;
     object-fit: contain;
+}
+.oldui3{
+    border-style:solid;
+    border-color: #ffffff #000000 #000000 #ffffff;
+    border-width:1.5px;
+    padding:1.5px;
+    box-shadow: inset 1.5px 1.5px 0px #c0c0c0, inset -1.5px -1.5px 0px #808080; 
+    border-radius: 0px;
 }
 /*.box1.trans{
     transform:translate(0,0) rotate(5deg);
